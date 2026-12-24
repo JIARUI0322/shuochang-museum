@@ -1,0 +1,9 @@
+开启后进入棱镜选曲。单手在封面前左右挥动，或用食指停留在两侧封面换曲。食指停留在试听按钮可听8秒，停在试弦开书进入教程。也可拖动、滚轮或点击选曲。右上角观赏三弦保留捏合旋转。四首曲目循环展示。
+陕北说书 · 三弦入韵
+解压后双击 START.cmd，用 Chrome 或 Edge 打开。仅本地预览启动器需要 Python 3，运行时保留命令窗口。请勿双击 index.html。关闭页面后关闭命令窗口。
+点击开启并允许摄像头。食指停留约一秒换曲或试弦。封面捏合横移旋转。试弦时左手食指放在琴杆亮圈，右手食指从琴鼓中心上方划到下方。正式演奏等外圈收拢时下拨。食指停在返回可退出本轮。
+嵌入自己的网页时，把整个 sanxian-web 文件夹放到主 HTML 旁边，复制下面一行到所需位置。
+<iframe src="./sanxian-web/index.html" title="三弦入韵" allow="camera; autoplay; fullscreen" style="display:block;width:100%;aspect-ratio:16/9;border:0"></iframe>
+用同一站点的 HTTPS 或 localhost 访问主页面。服务器应支持 .mjs 为 text/javascript、.wasm 为 application/wasm。正式部署可去掉 START.cmd、local.py 和 embed.html。网页不依赖 Python 或 TouchDesigner，不上传摄像头画面。
+网页版使用固定的《书帽》《刮大风》各前60秒、《翻身记》（02:15–03:15）、《花柳记》（00:05–01:05）及预生成的拨弦音和节拍，不自动扫描电脑曲库。三弦为72帧旋转图。公开发布前请确认模型与录音授权。
+MediaPipe Tasks Vision 0.10.14 © Google LLC, Apache License 2.0, https://github.com/google-ai-edge/mediapipe
