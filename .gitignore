@@ -1,0 +1,10 @@
+# 打包副本：体积重复且单个超过 GitHub 100MB 硬限制，不入库
+*.zip
+
+# 系统 / 编辑器杂项
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 路线 A（两站拆分）：Unity 构建单独一个仓库，主站不收录
+unity-exhibit/
