@@ -1,0 +1,6 @@
+﻿《刮大风》掌间听书
+本地体验：完整解压，Windows 安装 Python 3 后双击 START.cmd，使用 Chrome 或 Edge。关闭命令行窗口即可停止服务。
+网页嵌入：将 guadafeng-web 整个文件夹放在目标 HTML 旁，在页面内加入
+<iframe src="./guadafeng-web/index.html" title="掌间听书" allow="camera; autoplay; fullscreen" allowfullscreen style="width:100%;aspect-ratio:16/9;border:0"></iframe>
+文件夹内的 embed.html 为同目录示例。请通过 HTTPS 或本机服务器访问。服务器需支持 .mjs 和 .wasm。
+开启体验后允许摄像头访问。手掌拨动图形，两手食指拉开显示声波，靠近触发鼓点。也可选择免摄像头欣赏。

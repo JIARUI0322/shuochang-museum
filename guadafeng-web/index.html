@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>陕北说书 · 掌间听书</title>
+<script>if(location.search.indexOf('embed')>=0)document.documentElement.classList.add('embed');</script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#150b04 url(bg.jpg) center/cover;color:#ffe3ae;display:grid;place-items:center;height:100dvh;font:16px SimSun,serif}
+html.embed header{display:none!important}
+html.embed article{top:50%;transform:translateY(-50%)}
+html.embed small{display:none}
+main{position:relative;width:min(100vw,177.7778dvh);aspect-ratio:16/9;container-type:inline-size;background:transparent;overflow:hidden}
+video,canvas,section{position:absolute;inset:0;width:100%;height:100%}
+video{transform:scaleX(-1);object-fit:cover;filter:sepia(.55) brightness(.72)}
+section{background:linear-gradient(#130a04b0,transparent 23%,transparent 67%,#0b0602ef);pointer-events:none}
+header,footer,nav{display:flex;align-items:center;gap:1.4cqw}
+header,footer{position:absolute;left:4%;right:4%;font-size:1.45cqw;letter-spacing:.14em}
+header{top:5%}footer{bottom:4%}i{height:1px;flex:1;background:linear-gradient(90deg,#d39948,transparent)}
+article{position:absolute;top:19%;width:100%;text-align:center}
+h1{font-size:5.1cqw;font-weight:400;letter-spacing:.24em;margin:1.4cqw 0;color:#ffd591;text-shadow:0 2px 24px #a74c13}
+p{font-size:1.6cqw;letter-spacing:.16em;line-height:1.8;margin:0}
+nav{margin:7.4cqw auto 1.3cqw;justify-content:center}
+button,select,label{background:#211207df;border:1px solid #99672f;color:inherit;font:1.5cqw SimSun,serif;padding:.85em 1.35em;cursor:pointer;border-radius:3px;letter-spacing:.08em}
+button:hover,label:hover,select:hover{border-color:#ffd790}
+#start{color:#281504;background:#edbc70;border-color:#ffe7be}
+small{font-size:1.2cqw;color:#dcc199}#hint{position:absolute;top:73%;width:100%;text-align:center;text-shadow:0 2px 6px black}
+[hidden]{display:none!important}#name{max-width:27cqw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+main{container-type:inline-size}
+.series{position:absolute;left:6%;right:6%;top:8%;display:flex;align-items:center;gap:1.35cqw;color:#efd3a4;font:1.32cqw/1.3 SimSun,serif;letter-spacing:.16em;pointer-events:none}
+.series span{color:#ffe5ad;background:#983b24;border:1px solid #cf895a;padding:.32em}
+.series:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#c58e52,transparent)}
+article h1{font:400 6.5cqw/1.26 KaiTi,STKaiti,SimSun,serif;letter-spacing:.12em;color:#ffda94;text-shadow:0 3px 20px #301306;margin:0 0 1.3cqw;padding:0;animation:none}
+article #start{display:inline-block;background:#eac07e;color:#2d170b;border:1px solid #ffdaa0;border-radius:3px;padding:.77em 1.35em;font:1.42cqw/1.4 SimSun,serif;letter-spacing:.08em;cursor:pointer}
+article #start:hover{background:#ffdb9c}
+html.embed article{top:52%;left:6%;width:90%;text-align:left}article nav{justify-content:flex-start;margin:3cqw 0 1cqw;gap:1cqw}article p{letter-spacing:.07em}main:has(article[hidden]) .series{display:none}</style>
+<main>
+<video playsinline muted hidden></video><section></section><canvas width="1280" height="720"></canvas>
+<header>陕北说书　 /　 说唱技艺<i></i><span id="name">声 波 体 验</span></header>
+<div class="series"><span>书</span>说唱技艺　／　02　掌间听书</div><article>
+<h1>掌间听书</h1>
+<p>伸出两手食指，拉开一段书声</p><p>单手拨图形 · 指尖拉声波 · 指尖合拢触发光效和鼓点</p>
+<nav><select aria-label="选择曲目"><option value="music0.wav">书帽 · 选段</option><option value="music1.wav" selected>刮大风 · 03分24秒</option><option value="track-ai-shanbei.mp3">爱陕北 · 王二妮</option><option value="track-fanshen.mp3">翻身记</option><option value="track-dajiao.mp3">大脚娘</option></select>
+<button id="start">开启体验</button><button id="listen">免摄像头欣赏</button></nav>
+<small>内置五首曲目 · 可直接欣赏或开启手势体验</small>
+</article>
+<p id="hint" hidden></p>
+<footer hidden><button id="back">返回选曲</button><i></i><button id="pause">暂停</button><button id="full">全屏</button></footer>
+</main>
+<script src="package/vision_bundle.js"></script>
+<script src="mp_blobs.js"></script>
+<script src="wave.js"></script><script>(()=>{const el=document.querySelector('article');if(el)new MutationObserver(()=>parent.postMessage({foreground:el.hidden},'*')).observe(el,{attributes:true,attributeFilter:['hidden']})})();</script></html>
+
+
+
+
+
+
