@@ -1,0 +1,91 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0705"><title>世事成声 · 陕北说书</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#ffead5;background:#0b0705;font:16px SimSun,宋体,serif;overflow-x:hidden}canvas,.shade,main{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}.shade{background:radial-gradient(ellipse at center,transparent 42%,#0b07054d),linear-gradient(#0b0705b0,transparent 16%,transparent 79%,#0b0705dc)}#space{height:650vh}button{font:inherit;color:inherit;cursor:pointer;background:none;border:none;padding:9px;pointer-events:auto}button:hover,button:focus-visible,.active{color:#ff994c}button:focus-visible{outline:1px solid #ffbb7a}header,footer{position:absolute;left:3%;right:3%;display:flex;justify-content:space-between;align-items:center;letter-spacing:.12em}header{top:4%}footer{bottom:3%;font-size:14px;color:#e3ba96}#brand{letter-spacing:.2em;font-size:19px}#brand:before{content:'◈';color:#ff8733;margin-right:10px}#status{color:#edc8aa;font-size:14px;position:absolute;left:50%;transform:translateX(-50%)}#status:before{content:'●';font-size:10px;color:#ff751d;margin-right:10px}nav{position:absolute;right:3%;top:50%;transform:translateY(-50%);display:grid;gap:9px;text-align:right}nav button{text-align:right;font:14px Georgia;color:#d0a487}nav button:after{content:'•';margin-left:12px}nav span{opacity:0;font:14px SimSun;margin-right:12px}nav button:hover span,nav .active span{opacity:1}nav .active{color:#ff914b}
+#scene{position:absolute;inset:14% 11%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+h1,h2{font-weight:400;margin:0;letter-spacing:.12em}h1{font-size:min(11vw,19vh);line-height:1.12;text-align:left}h1 div+div{padding-left:.94em;color:#ffb36b}#scene.hero{flex-direction:row;justify-content:space-between;align-items:flex-end;inset:16% 10% 16% 6%;text-align:left}.intro{font-size:clamp(16px,1.4vw,24px);line-height:2;letter-spacing:.12em;text-shadow:0 2px 6px black}.intro button,.pill{border:1px solid #ffba7370;border-radius:50px;padding:10px 23px;font-size:16px;background:#14090188}h2{font-size:min(6.4vw,11vh);text-shadow:0 2px 35px #8f380e}i{font-style:normal;display:inline-block;animation:rise .68s both;animation-delay:calc(var(--i)*55ms)}@keyframes rise{from{opacity:0;transform:translateY(.38em);filter:blur(7px)}}.count{color:#ffac65;letter-spacing:.24em;margin-bottom:2.6vh;font-size:16px}.books{display:flex;justify-content:center;flex-wrap:wrap;max-width:57vw;gap:1vh 1.2vw;margin-top:4vh;animation:rise .65s .18s both}.books button{font-size:clamp(16px,1.54vw,27px);text-shadow:0 2px 6px #000;letter-spacing:.06em}.books button:hover{transform:translateY(-3px)}dialog{color:#ffe5c5;background:radial-gradient(ellipse at top right,#48200d,#150c07 70%);border:1px solid #ba703f70;padding:clamp(22px,4vw,55px);width:min(540px,92vw);max-height:88dvh;line-height:1.85}dialog::backdrop{background:#080300b0;backdrop-filter:blur(9px)}dialog h3{font-size:30px;font-weight:400;margin:15px 0}dialog small{color:#ffb36b}#close{float:right;font-size:25px}#more{margin-top:16px}#sound{font-size:14px}#sound:before{content:'Ⅲ';margin-right:9px;color:#ff983f}
+@media(max-width:860px){nav{display:none}.books{max-width:90vw;gap:4px}#scene{inset:13% 4%}#scene.hero{flex-direction:column;align-items:start;justify-content:center;gap:24px}h1{font-size:19vw}h2{font-size:10vw}.books button{padding:7px}#status{display:none}footer{font-size:12px}}
+@media(max-height:540px){h1{font-size:16vh}h2{font-size:9vh}.books{margin-top:2vh;max-width:82vw}.books button{font-size:14px;padding:4px}.count{margin:0}#scene.hero{flex-direction:row;align-items:center}nav{display:none}header{top:1%}footer{bottom:1%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+
+#scene{inset:12% 8% 10% 6%;display:grid;grid-template-columns:34% 66%;text-align:left}
+.copy h2{white-space:nowrap;max-width:100%;font-size:min(5.3vw,10vh,calc(24vw / var(--letters)));line-height:1.32;letter-spacing:.07em}
+.copy p{line-height:2;color:#eac6a3;width:90%;font-size:clamp(14px,1.25vw,23px)}
+.copy .count{letter-spacing:.12em}
+.folder{width:100%;height:min(67vh,44vw);position:relative;perspective:1200px;container-type:inline-size}
+.back,.cover{position:absolute;bottom:2%;left:12%;width:76%;border-radius:1.4cqw}
+.back{height:76%;background:linear-gradient(120deg,#b77738,#76401b);box-shadow:0 24px 70px #0009}
+.back:before{content:'';position:absolute;top:-13%;height:16%;width:42%;background:#b57637;clip-path:polygon(0 0,85% 0,100% 100%,0 100%);border-radius:1.4cqw 0 0}
+.paper{position:absolute;left:32%;top:25%;width:36%;height:68%;background:linear-gradient(130deg,#fff0d2,#e6c496);color:#442613;border-radius:.7cqw;box-shadow:0 1px 12px #32160466;padding:2cqw;transition:transform .68s cubic-bezier(.2,.9,.22,1.12),translate .2s;transform:translateX(calc(var(--i)*46%)) rotate(calc(var(--i)*4deg));display:flex;flex-direction:column;pointer-events:none}
+.paper small{font-size:1.8cqw;letter-spacing:.1em;color:#89532b;padding-bottom:1cqw}
+.paper button{pointer-events:none;color:#43240e;text-align:left;font-size:2.55cqw;padding:0;flex:1;border-top:1px solid #975c333d}
+.paper button:hover,.paper button:focus-visible{color:#b43b13}
+.open .paper{transform:translate(calc(var(--i)*91%),calc(-51% + var(--edge)*10%)) rotate(calc(var(--i)*7deg));translate:var(--x,0px) var(--y,0px);pointer-events:auto}
+.open .paper:hover,.open .paper:focus-within{z-index:3}
+.open .paper button{pointer-events:auto}
+.cover{height:62%;z-index:4;transform-origin:bottom;transform:rotateX(-7deg);transition:transform .65s, height .65s;background:linear-gradient(120deg,#d99649,#b6662d 58%,#90421e);box-shadow:inset 0 2px #ffdb99aa,0 -6px 22px #451e0c52;color:#32190c;overflow:hidden;text-align:left;padding:0 5cqw}
+.cover:hover{color:#32190c;transform:rotateX(-12deg)}
+.cover:after{content:'';position:absolute;inset:0;background:repeating-radial-gradient(circle at 85% 118%,transparent 0 1.4cqw,#ffd48a55 1.42cqw 1.5cqw);mask-image:linear-gradient(90deg,transparent 30%,black)}
+.cover strong{display:block;font-size:5.2cqw;letter-spacing:.12em;font-weight:400;margin:1.6cqw 0}
+.cover span{font-size:2.1cqw;letter-spacing:.13em}
+.open .cover{height:23%;transform:rotateX(-20deg)}
+.open .cover strong{font-size:3cqw;margin:.5cqw 0}
+.open .cover span:first-child{display:none}
+nav span{display:none}
+@media(max-width:760px) and (orientation:portrait){
+ #scene{display:flex;inset:12% 3%;gap:6vh;justify-content:center}
+ .copy{width:91%}.copy h2{max-width:none;font-size:9vw}.copy p{font-size:14px;margin:8px 0}.count{font-size:13px;margin:0}
+ .folder{height:82vw}.paper button{font-size:3.4cqw}.paper small{font-size:2.7cqw}.cover strong{font-size:6cqw}.cover span,.open .cover strong{font-size:3.4cqw}
+ .open .paper{transform:translate(calc(var(--i)*89%),calc(-47% + var(--edge)*8%)) rotate(calc(var(--i)*3deg))}
+}
+@media(max-height:540px){.copy p{display:none}}
+ .open .paper{touch-action:pan-y;cursor:grab;user-select:none}
+.open.spinning .paper{transition:none;translate:none;cursor:grabbing}
+.spinning .paper button{cursor:grabbing}
+.copy p{position:relative}
+.copy p.preview{color:transparent}
+.preview:after{content:attr(data-info);position:absolute;inset:0 0 auto;color:#ffdfb4;line-height:1.75}
+
+
+dialog audio{width:100%;height:38px;display:block;margin:10px 0;color-scheme:dark;accent-color:#efad63}
+dialog .record{margin:16px 0;padding:14px 0;border-block:1px solid #c4854d55;color:#f8cf9f;font-size:14px}
+dialog .related{margin:18px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+dialog .related button{color:#ffd29b;border-bottom:1px solid #a36035;padding:2px 0}
+dialog .meta{display:grid;grid-template-columns:6.4em minmax(0,1fr);margin:0;padding:12px 0;border-top:1px solid #c4854d40;font-size:clamp(14px,1.2vw,16px);line-height:1.8;overflow-wrap:anywhere}
+.meta dt,dialog .storytitle{color:#efb477;letter-spacing:.04em}
+.meta dd{margin:0}
+.meta a{display:block;color:#ffdbac;text-decoration:underline;text-decoration-color:#a56d44;text-underline-offset:4px}
+.meta a+a{margin-top:10px}
+.meta a:hover{color:white}
+dialog .synopsis{margin:4px 0 18px}
+dialog #close{z-index:5}
+@media(max-width:480px){dialog .meta{grid-template-columns:1fr;gap:4px}}
+dialog .record select{display:block;width:100%;font:inherit;background:#29160d;color:#ffdfb4;border:1px solid #99653c;padding:8px;margin-top:8px}
+dialog video{display:block;width:100%;max-height:40vh;background:#100804;margin-top:10px;border-radius:5px}
+
+
+.paper button[data-media]::after{content:attr(data-media);display:block;font-size:clamp(10px,1.28cqw,21px);letter-spacing:.05em;color:#82411c;line-height:1.25;margin-top:.24em;white-space:nowrap}
+.paper button[data-media]{line-height:1.14;min-height:0}
+@media(max-width:760px) and (orientation:portrait){.paper button[data-media]::after{font-size:2.13cqw;letter-spacing:0}}
+
+#visit{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;border:1px solid #965523;border-radius:30px;padding:8px 17px;color:#ffd19a;background:#1a0c06cc}
+#hall,#movie{position:fixed;inset:0;z-index:500;background:#100906;color:#ffdaad;pointer-events:auto}
+#hall [hidden],#hall[hidden]{display:none}
+#tunnel,.passage-gallery{position:absolute;inset:0;overflow:hidden}
+#hall canvas{position:absolute;inset:0;pointer-events:auto}
+#hall .bar{position:absolute;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:3vh 4vw;gap:10px;z-index:5;background:linear-gradient(#110905ef,transparent)}
+#hall .low{bottom:0;justify-content:center;background:linear-gradient(transparent,#110905ef)}
+#hall button,#filmMenu{font:inherit;color:#ffdfb7;background:#201209ec;border:1px solid #985e36;border-radius:22px;padding:9px 16px}
+#filmMenu{max-width:28vw}#hall .bar strong{position:absolute;left:50%;transform:translateX(-50%)}
+#movie{display:grid;justify-items:center;align-content:center;gap:15px;background:#0f0805f5}
+#screenVideo{width:min(880px,92vw);max-height:70vh;background:black}
+#hall button:hover{color:white;border-color:#ffd19a}
+@media(max-width:650px){#hall{font-size:12px}#hall button,#filmMenu,#visit{padding:7px}}
+#filmHint{position:absolute;left:50%;top:50%;transform:translate(-50%,-46%);opacity:0;pointer-events:none;z-index:3;width:min(370px,58vw);box-sizing:border-box;padding:18px 22px;text-align:center;line-height:1.75;border:1px solid #c489505e;border-radius:8px;background:linear-gradient(145deg,#241409f2,#100805eb);box-shadow:0 10px 55px #0008;transition:opacity .16s,transform .2s;color:#f3d6b5;font-size:clamp(13px,1.1vw,17px)}
+#filmHint.visible{opacity:1;transform:translate(-50%,-50%)}
+#filmHint strong{font-weight:400;color:#ffc27b;font-size:clamp(19px,1.85vw,30px);line-height:1.35;display:block;margin-bottom:9px}
+</style>
+<canvas></canvas><div class="shade"></div><div id="space"></div>
+<main><header><button id="brand">陕北说书</button><span id="status"></span><button id="sound">声音关</button></header><nav></nav><section id="scene"></section><footer><button id="visit">▷　影像长廊</button><button id="prev">↑ 上一层</button><button id="next">向下滚动 ↓</button></footer></main><div id="hall" hidden><div id="tunnel"></div><div class="bar"><button id="exitHall">‹ 返回档案</button><strong>影像长廊</strong><select id="filmMenu" aria-label="选择影片"><option value="">选片 · 70 段预览</option></select></div><div class="bar low"><button id="goBack">←</button>滚轮穿行　·　点击画面播放<button id="goForward">→</button></div><div id="movie" hidden><div id="filmTitle"></div><video id="screenVideo" controls playsinline></video><div><button id="toggleFull" style="display:none!important">播放完整版</button>　<button id="backHall">返回长廊</button></div></div></div>
+<dialog><button id="close" aria-label="关闭">×</button><article></article><button class="pill" id="more">下一部 →</button></dialog>
+<script>(()=>{const playing=new Set;function update(e){if(e.type==='play')playing.add(e.target);else playing.delete(e.target);parent.postMessage({foreground:playing.size>0},'*')}const listen=a=>['play','pause','ended','emptied'].forEach(k=>a.addEventListener(k,update));window.Audio=class extends Audio{constructor(...args){super(...args);listen(this)}};['play','pause','ended','emptied'].forEach(k=>document.addEventListener(k,update,true))})();</script><script src="./gallery.js"></script><script defer src="./archive.js"></script></html>
