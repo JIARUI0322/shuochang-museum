@@ -1,0 +1,121 @@
+/* =========================================================
+   人物介绍页 — 使用用户提供的 SVG 画板（16:9）
+   页面只负责：等比居中、透明点击热区、翻页转场与键盘操作
+   ========================================================= */
+*,*::before,*::after{ box-sizing:border-box; }
+html,body{
+  margin:0; padding:0; width:100%; height:100%;
+  overflow:hidden; background:#090605;
+}
+body{
+  font-family:"STSong","Songti SC","Noto Serif SC","Source Han Serif SC","SimSun",serif;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+a{ color:inherit; text-decoration:none; }
+img{ display:block; }
+
+/* 16:9：在任何视口都完整显示、居中，其余区域留黑 */
+.viewport{
+  position:fixed; inset:0;
+  display:flex; align-items:center; justify-content:center;
+  background:radial-gradient(ellipse 72% 72% at 50% 50%, #120c08 0%, #090605 70%, #060403 100%);
+}
+.artboard{
+  position:relative; flex:0 0 auto;
+  width:min(100vw, 177.7778vh);
+  height:min(100vh, 56.25vw);
+  overflow:hidden;
+  background:#e7dcc8;
+  box-shadow:0 26px 80px rgba(0,0,0,.55);
+}
+.artboard-img{
+  position:absolute; inset:0;
+  width:100%; height:100%;
+  object-fit:fill;
+  display:block;
+  pointer-events:none;
+  user-select:none; -webkit-user-drag:none;
+}
+
+/* 透明热区：压在 SVG 里既有的“返回书海”“查看更多”上，不改变画面 */
+.hot{
+  position:absolute; z-index:4;
+  display:block; border-radius:4px;
+  outline:none; cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.hot-back{ left:91.1%; width:8.5%; height:5.8%; }
+.hot-more{ left:93.7%; width:6.1%; height:20.6%; border-radius:999px; }
+
+/* 各画板中文字的实际高度略有差异，按画板分别对齐 */
+.artboard[data-person="zhang-jungong"] .hot-back{ top:9.55%; }
+.artboard[data-person="jie-mingsheng"] .hot-back{ top:12.15%; }
+.artboard[data-person="han-qixiang"] .hot-back{ top:10.65%; }
+.artboard[data-person="han-yinglian"] .hot-back{ top:10.65%; }
+.artboard[data-person="xiong-zhuying"] .hot-back{ top:10.65%; }
+
+.artboard[data-person="zhang-jungong"] .hot-more{ top:41.85%; }
+.artboard[data-person="jie-mingsheng"] .hot-more{ top:43.95%; }
+.artboard[data-person="han-qixiang"] .hot-more{ top:42.25%; }
+.artboard[data-person="han-yinglian"] .hot-more{ top:42.25%; }
+.artboard[data-person="xiong-zhuying"] .hot-more{ top:42.25%; }
+
+/* 悬停细节：返回书海出现一条手绘感细线；查看更多外圈亮起一圈暖线 */
+.hot-back::after{
+  content:""; position:absolute; left:14%; right:10%; bottom:4%; height:1px;
+  background:linear-gradient(90deg, rgba(150,90,58,.0), rgba(150,90,58,.85) 18%, rgba(150,90,58,.85) 82%, rgba(150,90,58,0));
+  transform:scaleX(0); transform-origin:right center;
+  transition:transform .4s cubic-bezier(.22,1,.36,1);
+}
+.hot-back:hover::after,
+.hot-back:focus-visible::after{ transform:scaleX(1); transform-origin:left center; }
+
+.hot-more::after{
+  content:""; position:absolute; inset:-1px; border-radius:999px;
+  box-shadow:
+    0 0 0 1px rgba(178,81,67,.55),
+    0 8px 22px rgba(120,74,40,.20),
+    inset 0 0 18px rgba(255,238,210,.25);
+  opacity:0; transition:opacity .35s cubic-bezier(.22,1,.36,1);
+}
+.hot-more:hover::after,
+.hot-more:focus-visible::after{ opacity:1; }
+
+.hot:focus-visible{ outline:2px solid rgba(162,73,52,.72); outline-offset:3px; }
+
+/* 仅屏幕阅读器可见的正文（SVG 中文字已转曲，这里补一份可读文本） */
+.sr-only{
+  position:absolute !important;
+  width:1px; height:1px; margin:-1px; padding:0;
+  overflow:hidden; clip:rect(0 0 0 0); clip-path:inset(50%);
+  white-space:nowrap; border:0;
+}
+
+/* 翻页：纸色淡出 */
+.leave{
+  position:fixed; inset:0; z-index:60; pointer-events:none;
+  background:#e9dfcd; opacity:0;
+  transition:opacity .34s cubic-bezier(.16,.84,.44,1);
+}
+html.is-leaving .leave{ opacity:1; }
+
+/* 手机竖屏提示 */
+.ratio-hint{ display:none; }
+@media (max-width:900px) and (orientation:portrait){
+  .ratio-hint{
+    display:block; position:fixed; left:50%; bottom:12px; transform:translateX(-50%);
+    z-index:80; padding:6px 14px; border-radius:999px;
+    background:rgba(20,12,8,.82); color:#d8bc92;
+    font:11px/1.4 "PingFang SC","Microsoft YaHei",sans-serif;
+    letter-spacing:.12em; white-space:nowrap;
+    border:1px solid rgba(201,163,104,.3);
+  }
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    transition-duration:.01ms !important;
+    animation-duration:.01ms !important;
+  }
+}
